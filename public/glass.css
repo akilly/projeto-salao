@@ -327,3 +327,7 @@ html .wa-onboarding .wa-checklist li p { margin: 0; color: var(--muted); }
 .quick-reply.active, .quick-reply:hover { background: var(--accent-soft); }
 .quick-reply-row p { white-space: normal; }
 kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: .9em; }
+
+/* Quatro filtros na caixa do WhatsApp: quebram linha em vez de empurrar a coluna da lista para o lado */
+.wa-list-head > div { flex-wrap: wrap; row-gap: 2px; }
+.wa-list-head .btn { padding-inline: 10px; }

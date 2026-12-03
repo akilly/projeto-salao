@@ -2,11 +2,12 @@
  * Atualização automática altera lista/histórico sem substituir o campo de resposta.
  */
 /**
- * Filtros da caixa. "Sem resposta": a última mensagem é da cliente. "Em andamento": o ateliê já respondeu
- * (a última mensagem é nossa) e a conversa ainda não foi resolvida.
+ * Filtros da caixa. "Sem resposta": a cliente escreveu depois da última resposta do ateliê. "Em andamento": o ateliê já
+ * respondeu depois da última mensagem da cliente e a conversa ainda não foi resolvida.
+ * last_reply (do servidor) só conta respostas que não falharam; mensagens de sistema e notas não contam.
  */
 export const WA_FILTERS=[['open','Pendentes'],['unanswered','Sem resposta'],['progress','Em andamento'],['all','Todas']];
-export function answered(t){return !t.last_inbound||String(t.last_at||'')>String(t.last_inbound);}
+export function answered(t){return !t.last_inbound||String(t.last_reply||'')>String(t.last_inbound);}
 export function matchesFilter(t,filter){
   if(filter==='all')return true;
   if(t.resolved)return false;
