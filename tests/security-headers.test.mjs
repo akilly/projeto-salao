@@ -18,7 +18,6 @@ test('as páginas não têm script inline (a CSP bloquearia)', () => {
   for (const file of ['../app/route.ts', '../app/login/route.ts']) {
     const source = readFileSync(new URL(file, import.meta.url), 'utf8');
     assert.equal(/<script(?![^>]*\bsrc=)[^>]*>/.test(source), false, file);
-    // Cabeçalhos extras (ex.: Set-Cookie da sessão renovada) são permitidos; o que importa é passar por pageHeaders.
-    assert.match(source, /pageHeaders\(request[,)]/, file);
+    assert.match(source, /pageHeaders\(request\)/, file);
   }
 });
